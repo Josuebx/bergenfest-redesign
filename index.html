@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bergenfest 2027 — konsept</title>
+<meta name="claude:search" content="A scroll-animated festival website concept for Bergenfest 2027 at Bergenhus Festning, Bergen. It opens with a percentage loader and an animated illustrated night scene with stage lights, a fortress tower, teal plants and a disco ball, then reveals the lineup, program by day, news marquees, posters, a pinned day-by-day scroller, partners, newsletter and a countdown. Purple, teal, orange-pink gradient and mint, in a heavy geometric sans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#22113a;--ink:#f4effb;--mute:#b7a9cf;--line:rgba(244,239,251,.07);--plum:#381f53;--pur:#5a4977;--pur2:#4d3467;--lav:#a594c6;--teal:#12aaa0;--teal2:#009e90;--pink:#f05a89;--orange:#f68c59;--mint:#c8e0c1;--grad:linear-gradient(90deg,#f68c59,#f05a89);--F:'Outfit','Filson Pro',system-ui,sans-serif;--B:'Lilita One','Outfit',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--F);overflow-x:clip}
+h1,h2,h3{font-family:var(--F);font-weight:900;line-height:.9;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:clamp(40px,6vw,88px)}
+a{color:inherit}
+svg{display:block}
+.wrap{padding-inline:clamp(14px,1.4vw,20px)}
+.pat{position:absolute;inset:0;width:100%;height:100%}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}.ln>span{display:inline-block}.ln>.logo,.ln>.tag{display:inline-flex}.ch{display:inline-block}.wb{display:inline-block;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:var(--plum);font:800 15px/1 var(--F);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 24px;border:0;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:6px 6px 0 var(--teal)}
+.btn:focus-visible,#mb:focus-visible,.menu a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;z-index:200;background:var(--plum);animation:ldout .8s 4s forwards;overflow:hidden}
+#pct{position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(4px,1vw,14px);font:900 clamp(90px,14vw,220px)/1 var(--F);color:var(--ink)}
+#loader .lgw{position:absolute;left:clamp(14px,2vw,28px);top:clamp(14px,2vw,28px)}
+@keyframes ldout{to{transform:translateY(-100%);visibility:hidden}}
+.gridl{position:fixed;inset:0;z-index:0;pointer-events:none;display:grid;grid-template-columns:repeat(8,1fr)}
+.gridl i{border-left:1px solid var(--line)}
+@media(max-width:700px){.gridl{grid-template-columns:repeat(4,1fr)}.gridl i:nth-child(n+5){display:none}}
+main{position:relative;z-index:1}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-end;text-decoration:none;position:relative;line-height:1}
+.logo .d{font:800 .34em/1 var(--F);color:var(--teal);background:#fff;padding:.12em .3em 0;transform:skewX(-8deg) translateX(-.2em);position:relative;z-index:1}
+.logo .w{font:900 1em/1 var(--F);color:var(--plum);background:#fff;padding:.04em .22em .06em;transform:rotate(-2.5deg) skewX(-8deg);letter-spacing:-.02em;box-shadow:.08em .08em 0 var(--teal)}
+.logo .d{white-space:nowrap}.logo .w{white-space:nowrap}
+.brand{position:fixed;left:14px;top:12px;z-index:60;line-height:0}.brand img{width:clamp(120px,11vw,160px);height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+#mb{position:fixed;right:14px;top:14px;z-index:90;background:#fff;color:var(--plum);border:0;font:900 15px/1 var(--F);letter-spacing:.08em;padding:0 14px;height:44px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:4px 4px 0 var(--teal)}
+#mb i{display:grid;gap:4px;width:20px}#mb i b{height:3px;background:var(--plum);display:block}#mb i b:nth-child(2){background:var(--teal)}#mb i b:nth-child(3){background:var(--pink)}
+.badge{position:fixed;right:14px;bottom:14px;z-index:60;width:104px;height:104px;border-radius:50%;background:var(--grad);color:var(--plum);display:grid;place-items:center;text-decoration:none;transition:transform .4s,opacity .4s;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.badge:hover{transform:scale(1.1) rotate(-8deg)}
+.badge.off{opacity:0!important;pointer-events:none;transform:scale(.6)}
+.badge svg.ring{position:absolute;inset:0;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.menu{position:fixed;inset:0;z-index:80;background:var(--plum);clip-path:circle(0% at calc(100% - 50px) 36px);transition:clip-path .9s cubic-bezier(.77,0,.18,1);display:flex;flex-direction:column;justify-content:center;padding:90px clamp(16px,5vw,64px) 40px;overflow:auto}
+.menu .pat{opacity:.18;position:fixed}
+body.mo .menu{clip-path:circle(150% at calc(100% - 50px) 36px)}
+.menu a{position:relative;font:900 clamp(44px,9vw,124px)/.92 var(--F);text-transform:uppercase;text-decoration:none;display:block;overflow:hidden;width:max-content;max-width:100%}
+.menu a span{display:inline-block;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1),color .3s}
+.menu a:hover span{color:var(--teal)}
+body.mo .menu a span{transform:none;transition-delay:calc(.25s + var(--d,0s))}
+.menu .sub{position:relative;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font:500 15px var(--F);color:var(--mute)}
+@media(max-width:700px){.badge{width:80px;height:80px}.badge>svg:last-child{width:24px}.brand img{width:118px}}
+</style>
+<div id="loader" aria-hidden="true"><div class="lgw"><img src="assets/img/logo.png" alt="" style="width:clamp(180px,22vw,320px);height:auto"></div><span id="pct">0%</span></div>
+<div class="gridl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<a class="brand" href="#top"><img src="assets/img/logo.png" alt="Bergenfest — til toppen"></a>
+<button id="mb" aria-expanded="false" aria-controls="menu"><span id="mbt">MENY</span><i aria-hidden="true"><b></b><b></b><b></b></i></button>
+<nav class="menu" id="menu" aria-label="Meny">
+  <a href="#artister" style="--d:0s"><span>Artister</span></a>
+  <a href="#program" style="--d:.05s"><span>Program</span></a>
+  <a href="#nyheter" style="--d:.1s"><span>Nyheter</span></a>
+  <a href="#info" style="--d:.15s"><span>Info</span></a>
+  <a href="#nyhetsbrev" style="--d:.2s"><span>Nyhetsbrev</span></a>
+  <div class="sub"><span>Aftermovies</span><span>Partnere</span><span>Bærekraftig festival</span><span>Bergenfest TV</span><span>Gavekort</span><span>Bergenfest Ung</span><span>Bergenfeststipendet</span><span>Tidligere artister</span><span>English</span></div>
+</nav>
+<a class="badge" href="https://www.ticketmaster.no/" aria-label="Kjøp billetter">
+  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text font-family="Outfit" font-size="9.6" font-weight="900" letter-spacing="1.4" fill="#381f53"><textPath href="#circ">KJØP BILLETTER ✦ 9–12 JUNI ✦</textPath></text></svg>
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#381f53" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4a2 2 0 0 1 0-4V6H3z" transform="translate(0 -1)"/><path d="M14 6v12" stroke-dasharray="2 2" transform="translate(0 -1)"/></svg>
+</a>
+
+<main id="top">
+
+<style>
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:12vh 16px 6vh}
+.hero .artw{position:absolute;inset:0;z-index:-1}
+.art{position:absolute;inset:0;width:100%;height:100%}img.art{object-fit:cover;display:block}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .fade{position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(34,17,58,.8) 70%,#22113a);z-index:-1}
+.hero h1{font-size:clamp(42px,12vw,190px)}
+.hlogo{width:clamp(280px,64vw,1000px);height:auto;filter:drop-shadow(0 14px 30px rgba(34,17,58,.35))}
+.hero h1 .logo .d{font-size:.28em}
+.hl{display:flex;flex-direction:column;align-items:center}
+.hl .tag{display:flex;flex-direction:column;align-items:flex-start;transform:rotate(-3deg)}
+.hl .tag b{font:900 clamp(16px,2vw,28px)/1 var(--F);background:var(--teal);color:#fff;padding:.25em .5em .2em}
+.hl .tag span{font:900 clamp(24px,3.4vw,52px)/1 var(--F);background:#fff;color:var(--plum);padding:.12em .35em .1em;box-shadow:.12em .12em 0 var(--teal)}
+.hl .name{font:clamp(36px,10.4vw,170px)/.9 var(--B);color:#fff;-webkit-text-stroke:.09em var(--plum);paint-order:stroke fill;text-shadow:0 .08em 0 var(--plum);margin-top:.12em;text-transform:uppercase;white-space:nowrap}
+.hl .name sup{font-size:.32em;vertical-align:top}
+.concept{font-size:13px;color:#e4dcf2}
+.hero .concept{position:absolute;left:16px;bottom:14px}
+@media(max-width:700px){.hero{padding-bottom:110px}}
+</style>
+<section class="hero" aria-label="Bergenfest 9–12 juni 2027, Bergenhus Festning">
+  <div class="artw grain" id="heroArt"></div>
+  <div class="fade"></div>
+  <h1><span class="ln"><span><img class="hlogo" src="assets/img/logo.png" alt="Bergenfest 9–12 juni 2027" width="1200" height="324"></span></span></h1>
+  <div class="hl"><div class="ln"><span class="tag"><b>HEADLINER</b><span>LØRDAG 12. JUNI</span></span></div><div class="ln"><span class="name">Sondre Lerche<sup>(NO)</sup></span></div></div>
+  <p class="concept">Konsept — redesign av bergenfest.no</p>
+</section>
+
+<style>
+.intro{position:relative;min-height:150vh;padding:22vh 0 18vh}
+.intro p{font-size:clamp(21px,2vw,28px);line-height:1.3;max-width:22ch;color:var(--mute);margin:0;position:relative;z-index:2;font-weight:500}
+.intro b{color:var(--ink);font-weight:800}
+.intro .p1{margin-left:12.5vw}
+.intro .p2{margin:34vh 0 0 50vw}
+.tcard{position:absolute;left:27vw;top:40vh;width:min(46vw,580px);aspect-ratio:16/10;overflow:hidden;z-index:1;box-shadow:0 30px 80px rgba(0,0,0,.5),10px 10px 0 var(--teal)}
+.tcard .cap{position:absolute;left:5%;bottom:7%;z-index:2;text-align:left}
+.tcard .cap b{display:inline-block;font:900 clamp(11px,1.2vw,16px)/1 var(--F);background:var(--teal);color:#fff;padding:.3em .5em}
+.tcard .cap span{display:block;font:clamp(26px,3.4vw,52px)/.9 var(--B);color:#fff;-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill;margin-top:4px}
+@media(max-width:700px){.intro .p1{margin-left:0}.intro .p2{margin:48vh 0 0 14vw}.tcard{left:8vw;width:82vw;top:36vh}}
+</style>
+<section class="intro wrap">
+  <p class="p1 words">Fire dager med konserter på <b>Bergenhus Festning</b>, midt i Bergen sentrum — <b>9. til 12. juni 2027</b>.</p>
+  <div class="tcard" id="tcard"><img class="art" src="assets/img/festning-traer.webp" alt="Publikum foran scenen på Bergenhus Festning, under store trær" loading="lazy"><div class="cap"><b>SIDEN 2012</b><span>BERGENHUS FESTNING</span></div></div>
+  <p class="p2 words">Vi liker å avslutte Bergenfest med <b>en av byens egne</b>. I 2027 er det <b>Sondre Lerche</b> som runder av festivalen lørdag kveld.</p>
+</section>
+
+<style>
+.sec{position:relative;padding:12vh 0 0}
+.band{position:relative;overflow:hidden;margin-top:22px;padding:clamp(16px,3vw,40px)}
+.arts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+@media(max-width:700px){.arts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ac{position:relative;aspect-ratio:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:8%;color:#fff;text-decoration:none;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.ac .pat{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ac:hover .pat{transform:scale(1.1)}
+.ac::after{content:"";position:absolute;inset:4%;border:3px solid var(--pink);opacity:0;transform:scale(1.04);transition:.4s;pointer-events:none}
+.ac:hover::after{opacity:1;transform:none}
+.ac .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.ac:hover .ph{transform:scale(1.08)}.ac .ph+.spot{background:linear-gradient(transparent 45%,rgba(34,17,58,.75));mix-blend-mode:normal;inset:0;width:auto;transform:none;border-radius:0;left:0;top:0;aspect-ratio:auto}.ac .spot{position:absolute;left:50%;top:38%;width:55%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);mix-blend-mode:soft-light}
+.ac h3{position:relative;font-size:clamp(20px,2.6vw,40px);text-shadow:0 3px 14px rgba(0,0,0,.45)}
+.ac .day{position:relative;font:800 clamp(10px,1vw,13px)/1 var(--F);background:var(--teal);color:#fff;padding:.4em .6em;margin-bottom:.6em;letter-spacing:.05em}
+.ac .day.tbd{background:#fff;color:var(--plum)}
+.center{display:flex;justify-content:center;margin-top:28px;position:relative}
+</style>
+<section class="sec wrap" id="artister">
+  <h2 class="split">Disse kommer til Bergenfest 2027</h2>
+  <div class="band" id="artBand"><div class="arts" id="arts"></div><div class="center"><a class="btn" href="#program">Se alle artister ›</a></div></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px clamp(16px,3vw,48px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h2{font-size:clamp(40px,4.8vw,76px)}
+.days{display:grid;gap:8px;margin-top:22px}
+.dy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;min-height:clamp(84px,9vw,124px)}
+.dy>div{position:relative;overflow:hidden}
+.dy .c{padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;font:900 clamp(18px,1.8vw,26px)/1 var(--F);text-transform:uppercase}
+.dy .c em{font:600 13px/1 var(--F);font-style:normal;opacity:.85;text-transform:none}
+.dy .l{display:flex;flex-wrap:wrap;align-content:center;gap:6px;padding:12px}
+.dy .l span{position:relative;background:#fff;color:var(--plum);font:900 clamp(12px,1.2vw,16px)/1 var(--F);padding:.45em .6em;text-transform:uppercase}
+.dy .l span.hd{background:var(--grad)}
+.when .big{font:900 clamp(110px,15vw,240px)/.82 var(--F);letter-spacing:-.04em;margin-top:22px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.when .mo{font:900 clamp(40px,5vw,80px)/.9 var(--F)}
+.when p{color:var(--mute);margin:14px 0 0;max-width:34ch}
+.when .venue{display:inline-block;font:900 clamp(18px,1.8vw,24px)/1 var(--F);background:var(--teal);color:#fff;padding:.4em .6em;margin-top:18px;transform:rotate(-2deg)}
+</style>
+<section class="sec wrap two" id="program">
+  <div><h2 class="split">Program dag for dag</h2><div class="days" id="days"></div><p class="concept" style="margin-top:10px">Delara og 9 Grader Nord er annonsert — spilledag kommer.</p></div>
+  <div class="when"><h2 class="split">Når og hvor</h2><div class="big rv">9–12</div><div class="mo rv">JUNI 2027</div><span class="venue rv">BERGENHUS FESTNING</span><p class="rv">Billetter selges via Ticketmaster. Gavekort fås også — en perfekt gave til en som elsker konserter.</p></div>
+</section>
+
+<style>
+.state{padding:22vh 0 18vh}
+.state p{font-size:clamp(26px,3.4vw,52px);line-height:1.12;margin:0;max-width:30ch;color:var(--mute);font-weight:600}
+.state b{color:var(--ink);font-weight:900}
+.night{position:relative;height:100svh;overflow:hidden;clip-path:inset(12% 8% 12% 8%)}
+.night .art{transform:scale(1.25)}
+.night .over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:2;padding:16px}
+.night .over span{font:clamp(48px,9vw,150px)/.9 var(--B);color:#fff;-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill;text-transform:uppercase}
+</style>
+<section class="state wrap"><p class="words">Internasjonale navn og <b>byens egne</b> — fra <b>Viagra Boys</b> og <b>Noga Erez</b> til <b>9 Grader Nord</b> og <b>Åge og Svarttrosten</b> — på én og samme festning.</p></section>
+<div class="night" id="night"><img class="art" src="assets/img/festning-traer.webp" alt="" loading="lazy" style="filter:saturate(1.1) brightness(.8)"><div class="over"><span>Sees på<br>festningen!</span></div></div>
+
+<style>
+.mq{overflow:hidden;margin-top:18px}
+.mq>div{display:flex;gap:18px;width:max-content;will-change:transform}
+.news{background:var(--mint);color:#17191f;padding:9vh 0 10vh;margin-top:14vh;position:relative;z-index:2}
+.tx .it{font:900 clamp(30px,4vw,60px)/1 var(--F);letter-spacing:.02em;padding-right:.4em;white-space:nowrap}
+.tx .it:nth-child(even){-webkit-text-stroke:2px #17191f;color:transparent}
+.nc{width:clamp(270px,30vw,420px);flex:none;background:#fff;display:flex;flex-direction:column;box-shadow:0 14px 30px rgba(23,25,31,.12)}
+.nc .img{position:relative;aspect-ratio:3/2;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;padding:8%}
+.nc .img b{position:relative;font:clamp(22px,2.4vw,34px)/.95 var(--B);-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill;text-transform:uppercase}
+.nc .t{padding:14px 16px 18px}
+.nc h3{font:800 clamp(17px,1.5vw,21px)/1.2 var(--F);text-transform:none;letter-spacing:0}
+.nc p{margin:6px 0 10px;font-size:14px;color:#41444d;line-height:1.4}
+.nc .more{font:800 13px var(--F);letter-spacing:.05em;border-bottom:2px solid currentColor}
+</style>
+<section class="news" id="nyheter">
+  <div class="mq tx" data-dir="1" data-sp="50" aria-hidden="true"><div id="mqT"></div></div>
+  <div class="mq" data-dir="-1" data-sp="34" style="margin-top:34px"><div id="mq1"></div></div>
+</section>
+
+<style>
+.ig{display:flex;justify-content:center;gap:clamp(10px,1.6vw,24px);margin-top:clamp(40px,7vw,80px);flex-wrap:wrap}
+.post{background:#fff;color:#111;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);width:clamp(150px,15vw,220px)}
+.post:nth-child(even){margin-top:-30px}
+.post .head{display:flex;align-items:center;gap:6px;padding:7px 9px;font:700 11px var(--F)}
+.post .av{width:22px;height:22px;border-radius:50%;background:var(--plum);flex:none;display:grid;place-items:center;color:#fff;font:900 11px var(--F)}
+.post .img{position:relative;aspect-ratio:4/5;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center;padding:8%}
+.post .big{position:relative;font:clamp(24px,2.8vw,44px)/.88 var(--B);-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill;text-transform:uppercase}
+.post .tg{position:relative;display:inline-block;font:900 clamp(10px,1vw,13px)/1 var(--F);background:var(--teal);color:#fff;padding:.35em .55em;margin-bottom:8px}
+.post .wt{position:relative;display:inline-block;font:900 clamp(10px,1vw,13px)/1 var(--F);background:#fff;color:var(--plum);padding:.35em .55em;margin-top:8px}
+.tape{position:absolute;left:-15%;right:-15%;top:12%;background:var(--grad);color:var(--plum);font:900 clamp(10px,1vw,13px)/1 var(--F);padding:6px 0;transform:rotate(-10deg);white-space:nowrap;overflow:hidden}
+</style>
+<section class="sec wrap">
+  <h2 class="split">@bergenfest</h2>
+  <div class="ig" id="ig"></div>
+  <p class="concept" style="text-align:center;margin-top:26px">Konsept-innlegg i Bergenfest-stil.</p>
+</section>
+
+<style>
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:22px;perspective:1200px}
+@media(max-width:700px){.posters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.posters>:first-child{grid-column:1/-1}}
+.poster{position:relative;aspect-ratio:2/3;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.poster .in{position:absolute;inset:0;padding:8%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:#fff}
+.poster .logo{font-size:clamp(20px,2.4vw,36px)}
+.poster h3{font:clamp(34px,4.6vw,76px)/.88 var(--B);-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill}
+.poster .dt{font:900 clamp(12px,1.3vw,18px)/1 var(--F);background:var(--teal);padding:.35em .6em;margin-bottom:8px;display:inline-block}
+.poster .lu{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font:900 clamp(10px,1vw,14px)/1 var(--F);margin-top:10px}
+.poster .lu span{background:#fff;color:var(--plum);padding:.35em .55em}
+</style>
+<section class="sec wrap">
+  <h2 class="split">Plakater</h2>
+  <div class="posters" id="posters"></div>
+</section>
+
+<style>
+.hz{position:relative;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-top:56px}
+.hz .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hz .top p{margin:0;color:var(--mute);max-width:40ch;font-size:15px}
+.track{display:flex;gap:clamp(12px,2vw,24px);width:max-content;will-change:transform}
+.pn{position:relative;width:min(78vw,760px);height:min(58svh,520px);overflow:hidden;flex:none;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(16px,2.4vw,32px);color:#fff}
+.pn .num{position:absolute;right:4%;top:2%;font:900 clamp(120px,18vw,280px)/1 var(--F);color:rgba(255,255,255,.16);letter-spacing:-.05em}
+.pn h3{position:relative;font-size:clamp(40px,6vw,96px)}
+.pn .dt{position:relative;font:800 clamp(14px,1.4vw,18px)/1 var(--F);margin-bottom:10px;opacity:.9}
+.pn ul{position:relative;list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.pn li{font:900 clamp(13px,1.4vw,20px)/1 var(--F);background:#fff;color:var(--plum);padding:.4em .6em;text-transform:uppercase}
+.pn li.hd{background:var(--grad)}
+</style>
+<section class="wrap" id="dager">
+  <div class="hz" id="hz">
+    <div class="top"><h2 class="split">Fire dager på festningen</h2><p>Bla gjennom festivaldagene. Flere artister slippes fortløpende — meld deg på nyhetsbrevet for å få dem først.</p></div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<style>
+.infos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:center}
+@media(max-width:860px){.infos{grid-template-columns:minmax(0,1fr)}}
+.infos ul{list-style:none;padding:0;margin:22px 0 0;display:grid}
+.infos li{border-top:1px solid rgba(244,239,251,.16);padding:12px 0;display:flex;justify-content:space-between;gap:12px;font:800 clamp(17px,1.6vw,22px)/1.2 var(--F)}
+.infos li span{color:var(--mute);font:500 15px/1.2 var(--F)}
+.eco{margin-top:30px;background:#fff;color:var(--plum);padding:18px 20px}.eco p{margin:0 0 14px;font:600 15px/1.45 var(--F)}.ecol{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}.ecol img{height:34px;width:auto}
+.stack{display:flex;justify-content:center;gap:clamp(10px,2vw,24px);padding:40px 0 20px}
+.sc{position:relative;width:clamp(140px,16vw,250px);aspect-ratio:3/4;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:9%;color:#fff;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.sc b{position:relative;font:clamp(13px,1.3vw,22px)/.95 var(--B);hyphens:manual;overflow-wrap:normal;word-break:keep-all;-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill;text-transform:uppercase}
+.sc span{position:relative;font:600 clamp(11px,1vw,13px)/1.3 var(--F);margin-top:6px}
+.sc:nth-child(2){margin-top:60px}
+</style>
+<section class="sec wrap" id="info">
+  <div class="infos">
+    <div>
+      <h2 class="split">Info</h2>
+      <ul class="rv"><li>Billetter <span>Ticketmaster</span></li><li>Gavekort <span>Gi bort en konsert</span></li><li>Bergenfest Ung <span>For unge festivalgjester</span></li><li>Bærekraftig festival <span>Slik jobber vi</span></li><li>Bergenfeststipendet <span>Søk stipend</span></li><li>Aftermovies <span>Se tidligere år</span></li></ul>
+      <div style="margin-top:24px" class="rv"><a class="btn" href="https://www.ticketmaster.no/">Kjøp billetter ›</a></div>
+      <div class="eco rv"><p>Helt siden Bergenfest ble arrangert på Bergenhus Festning for første gang i 2012, har målet vært å verne om festivalområdet, naturen og kulturminnene rundt oss.</p><div class="ecol"><img src="assets/img/partners/miljofyrtarn.png" alt="Miljøfyrtårn"><img src="assets/img/partners/klimapartnere.png" alt="Klimapartnere Vestland"><img src="assets/img/partners/dele.png" alt="dele"><img src="assets/img/partners/regnskogfondet.png" alt="Regnskogfondet"></div></div>
+    </div>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<style>
+.partners{padding:14vh 0 4vh}
+.partners .lbl{font:800 14px var(--F);letter-spacing:.1em;color:var(--mute);text-align:center;margin:0 0 16px}
+.pt .it{font:900 clamp(28px,3.4vw,52px)/1 var(--F);color:var(--ink);opacity:.85;padding-right:clamp(30px,5vw,80px);white-space:nowrap;display:flex;align-items:center;gap:clamp(30px,5vw,80px)}
+.pt .it::after{content:"✦";color:var(--teal);font-size:.6em}.pl{display:grid;place-items:center;background:#fff;width:clamp(150px,15vw,220px);height:clamp(70px,7vw,96px);padding:14px 22px}.pl img{width:100%;height:100%;object-fit:contain}
+.cm{padding:5vh 0}
+.cm .item{display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px);font:clamp(70px,12vw,190px)/1 var(--B);color:#fff;-webkit-text-stroke:.06em var(--plum);paint-order:stroke fill;text-transform:uppercase;white-space:nowrap}
+.cm svg{width:clamp(70px,9vw,130px);height:auto}
+</style>
+<section class="partners" aria-label="Partnere">
+  <p class="lbl">PARTNERE</p>
+  <div class="mq pt" data-dir="1" data-sp="40"><div id="mqP"></div></div>
+</section>
+<div class="mq cm" data-dir="-1" data-sp="70" aria-hidden="true"><div id="mq3"></div></div>
+
+<style>
+.end{position:relative;background:var(--mint);color:var(--plum);min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 16px 130px;z-index:2;overflow:hidden}
+.end h2{font-size:clamp(46px,8vw,130px);line-height:.86}.illuw{width:min(100%,720px);margin-bottom:8px;animation:float 5s ease-in-out infinite}.illu{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(56,31,83,.18))}@keyframes float{50%{transform:translateY(-14px)}}
+.end .cl{font:600 17px var(--F);margin:26px 0 14px;max-width:44ch;color:#3d2c55}
+.nl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(100%,560px)}
+.nl input{flex:1 1 240px;font:500 16px var(--F);padding:0 16px;height:52px;border:2px solid var(--plum);background:#fff;color:var(--plum)}
+.nl .btn{height:52px}
+#nlmsg{min-height:1.4em;font-size:14px;margin-top:10px}
+.end .soc{position:absolute;left:0;right:0;bottom:18px;display:flex;gap:28px;font:800 13px var(--F);letter-spacing:.06em;padding-left:16px}
+.end .soc a{text-decoration:none;padding:8px 0}
+.end .soc a:hover{text-decoration:underline}
+.exit{position:absolute;right:16px;bottom:16px;display:flex;align-items:flex-end;gap:10px}
+.exit .lbl{display:flex;flex-direction:column;align-items:flex-end;font:800 11px/1.15 var(--F);letter-spacing:.04em}
+.exit .lbl span{background:var(--plum);color:var(--mint);padding:2px 5px}
+.tower{width:62px;cursor:pointer}
+.tower .flag{transform-origin:31px 6px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tower:hover .flag,.tower:focus-visible .flag{transform:scaleX(1.6) rotate(-6deg)}
+.tower .win{transition:fill .3s}
+.tower:hover .win{fill:#f68c59}
+.end .gridl{position:absolute;z-index:-1}
+.end .gridl i{border-color:rgba(56,31,83,.08)}
+@media(max-width:700px){.end .soc{gap:16px;padding-right:170px;flex-wrap:wrap}}
+</style>
+<section class="end" id="nyhetsbrev">
+  <div class="gridl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="illuw"><img class="illu" src="assets/img/illustrasjon.webp" alt="Bergenfest-illustrasjon: scene, festning, hus og blomster i papirkunst" loading="lazy" width="1920" height="1080"></div>
+  <h2 class="split">Vil du vite<br>det først?</h2>
+  <p class="cl">Meld deg på nyhetsbrevet og få nyheter og forsalgstilbud fra Bergen Live og Bergenfest.</p>
+  <form class="nl" id="nl"><label for="em" style="position:absolute;left:-9999px">E-post</label><input id="em" type="email" placeholder="Din e-postadresse" required autocomplete="email"><button class="btn" type="submit">Meld meg på</button></form>
+  <p id="nlmsg" aria-live="polite"></p>
+  <div class="soc"><a href="https://www.facebook.com/bergenfest">FACEBOOK</a><a href="https://www.instagram.com/bergenfest">INSTAGRAM</a></div>
+  <div class="exit"><div class="lbl"><span>BERGENFEST</span><span>STARTER OM</span><span id="cd">000:00:00:00</span></div>
+    <svg class="tower" viewBox="0 0 62 96" tabindex="0" role="img" aria-label="Rosenkrantztårnet"><path class="flag" d="M31 2v12M31 3h14l-4 4 4 4H31" fill="#f05a89" stroke="#381f53" stroke-width="2"/><path d="M14 30l17-14 17 14v8H14z" fill="#381f53"/><path d="M8 38h46v58H8z" fill="#381f53"/><path d="M8 38h6v-5h6v5h6v-5h10v5h6v-5h6v5h6" fill="#381f53"/><rect class="win" x="18" y="48" width="7" height="11" rx="3.5" fill="#c8e0c1"/><rect class="win" x="37" y="48" width="7" height="11" rx="3.5" fill="#c8e0c1"/><rect class="win" x="27" y="66" width="8" height="14" rx="4" fill="#c8e0c1"/><path d="M25 96v-8a6 6 0 0 1 12 0v8" fill="#12aaa0"/></svg>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const R = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const C = {plum:'#381f53', pur:'#5a4977', pur2:'#4d3467', lav:'#a594c6', teal:'#12aaa0', teal2:'#009e90', mint:'#c8e0c1', pink:'#f05a89', orange:'#f68c59', deep:'#22113a'};
+let n = 0;
+
+/* ---------- brand pattern generator (wavy stripes / dots / zigzag) ---------- */
+const pat = (kind, c1, c2, o = {}) => {
+  const {f = .005, s = 80, w = 12, rot = kind === 'wave' ? 22 : 0, dur = 7, seed = 3, anim = true} = o;
+  const id = 'p' + (n++), P = w * 2;
+  const tile = kind === 'dots'
+    ? `<rect width="${P}" height="${P}" fill="${c1}"/><circle cx="${w}" cy="${w}" r="${w*.5}" fill="${c2}"/><circle cx="0" cy="0" r="${w*.28}" fill="${c2}"/><circle cx="${P}" cy="0" r="${w*.28}" fill="${c2}"/><circle cx="0" cy="${P}" r="${w*.28}" fill="${c2}"/><circle cx="${P}" cy="${P}" r="${w*.28}" fill="${c2}"/>`
+    : kind === 'zig'
+    ? `<rect width="${P}" height="${P}" fill="${c1}"/><path d="M0 ${P*.8} L${P/4} ${P*.2} L${P/2} ${P*.8} L${P*.75} ${P*.2} L${P} ${P*.8} V${P} H0Z" fill="${c2}"/>`
+    : `<rect width="${P}" height="${P}" fill="${c1}"/><rect width="${w}" height="${P}" fill="${c2}"/>`;
+  const dx = P / Math.cos(rot * Math.PI / 180);
+  const an = anim ? `<animateTransform attributeName="transform" type="translate" from="0 0" to="${dx.toFixed(2)} 0" dur="${dur}s" repeatCount="indefinite"/>` : '';
+  return `<svg class="pat" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="${id}" width="${P}" height="${P}" patternUnits="userSpaceOnUse" patternTransform="rotate(${rot})">${tile}</pattern><filter id="${id}f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="2" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="${s}" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#${id}f)"><g>${an}<rect x="${-dx-90}" y="-90" width="${780+dx}" height="780" fill="url(#${id})"/></g></g></svg>`;
+};
+
+/* ---------- the key art: Bergenhus at night, stage lights, tower, teal plants, disco ball ---------- */
+const art = (night = false) => {
+  const k = 'a' + (n++);
+  const sky = night ? ['#3a2560', '#2a1748'] : ['#b3a3d2', '#9483ba'];
+  const bulbs = Array.from({length: 13}, (_, i) => { const x = 60 + i * 125, y = 640 + Math.sin(i * .9) * 10 + (i % 2) * 24; return `<g><circle cx="${x}" cy="${y}" r="26" fill="${C.pink}" opacity=".35" filter="url(#${k}b)"/><circle cx="${x}" cy="${y}" r="9" fill="#ffd1df"><animate attributeName="opacity" values="1;.35;1" dur="${(1.4 + (i % 4) * .5).toFixed(1)}s" repeatCount="indefinite"/></circle></g>`; }).join('');
+  const beams = [[300, -18], [560, 14], [1040, -12], [1300, 20]].map(([x, r], i) => `<g transform="translate(${x} 820)"><polygon points="-14,0 14,0 140,-520 -140,-520" fill="url(#${k}lb)" opacity=".55"><animateTransform attributeName="transform" type="rotate" values="${r};${-r};${r}" dur="${6 + i}s" repeatCount="indefinite"/></polygon></g>`).join('');
+  const trees = [[90, 560, 170], [250, 600, 130], [1380, 560, 190], [1540, 610, 150], [700, 640, 110], [930, 650, 100]].map(([x, y, r]) => `<g><rect x="${x - 8}" y="${y}" width="16" height="${r * 1.4}" fill="${C.plum}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${C.pur2}"/><circle cx="${x - r * .3}" cy="${y - r * .25}" r="${r * .7}" fill="${C.pur}"/><circle cx="${x + r * .35}" cy="${y + r * .2}" r="${r * .45}" fill="${C.plum}" opacity=".55"/></g>`).join('');
+  const crowd = Array.from({length: 60}, (_, i) => { const x = i * 27 + (i % 3) * 5, y = 930 + (i % 4) * 9; const arm = i % 5 === 0 ? `<path d="M${x + 6} ${y} l${i % 2 ? 14 : -14} -42" stroke="#1b0d2e" stroke-width="9" stroke-linecap="round"/>` : ''; return `${arm}<circle cx="${x}" cy="${y}" r="17" fill="#1b0d2e"/>`; }).join('');
+  const stars = Array.from({length: 18}, (_, i) => `<circle cx="${(i * 197) % 1600}" cy="${40 + (i * 89) % 280}" r="${2 + i % 3}" fill="#fff"><animate attributeName="opacity" values=".2;1;.2" dur="${2 + i % 4}s" begin="${i * .3}s" repeatCount="indefinite"/></circle>`).join('');
+  const leaf = (x, y, s, r, c) => `<g transform="translate(${x} ${y}) scale(${s})"><g><animateTransform attributeName="transform" type="rotate" values="${r};${r + 6};${r}" dur="5s" repeatCount="indefinite"/><path d="M0 0 C-60 -120 -20 -260 60 -330 C70 -220 60 -110 0 0Z" fill="${c}"/><path d="M0 0 C-10 -120 20 -230 60 -330" stroke="${C.mint}" stroke-width="4" fill="none" opacity=".6"/><path d="M0 0 C60 -80 160 -110 230 -90 C170 -30 80 0 0 0Z" fill="${C.teal2}"/></g></g>`;
+  return `<svg class="art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="${k}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
+<linearGradient id="${k}lb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${C.pink}" stop-opacity=".95"/><stop offset="1" stop-color="${C.pink}" stop-opacity="0"/></linearGradient>
+<radialGradient id="${k}gl" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="${C.pink}" stop-opacity=".75"/><stop offset="1" stop-color="${C.pink}" stop-opacity="0"/></radialGradient>
+<filter id="${k}b" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+<pattern id="${k}disco" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#cfc6e6"/><rect width="7" height="7" fill="#fff"/><rect x="8" y="8" width="7" height="7" fill="#7fd6cf"/><rect x="8" width="7" height="7" fill="#f7a8c1"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="16 0" dur="1.6s" repeatCount="indefinite"/></pattern>
+<clipPath id="${k}dc"><circle cx="0" cy="0" r="56"/></clipPath>
+</defs>
+<rect width="1600" height="1000" fill="url(#${k}s)"/>
+${stars}
+<g fill="#fff"><g><animateTransform attributeName="transform" type="translate" values="-120 0;140 0;-120 0" dur="40s" repeatCount="indefinite"/><path d="M1120 230a50 50 0 0 1 90-30a60 60 0 0 1 110 10a40 40 0 0 1 60 40H1110a30 30 0 0 1 10-20z"/></g><g><animateTransform attributeName="transform" type="translate" values="80 0;-100 0;80 0" dur="34s" repeatCount="indefinite"/><path d="M80 190a46 46 0 0 1 84-24a54 54 0 0 1 100 12a36 36 0 0 1 52 36H70a28 28 0 0 1 10-24z"/></g></g>
+<ellipse cx="800" cy="780" rx="900" ry="380" fill="url(#${k}gl)"/>
+<path d="M0 760L180 560L330 640L520 470L700 590L860 500L1040 610L1220 480L1400 600L1600 520V1000H0Z" fill="${C.pur2}"/>
+<path d="M0 820L240 660L420 730L640 610L820 700L1000 620L1200 720L1400 650L1600 720V1000H0Z" fill="${C.plum}"/>
+${beams}
+<g fill="${C.plum}"><path d="M1130 430l40-38 40 38v20h-80z"/><rect x="1120" y="450" width="100" height="330"/><path d="M1112 452h116v-14h-12v-10h-14v10h-14v-10h-14v10h-14v-10h-14v10h-14v-10h-16z"/></g>
+<g fill="#ffcf8a"><rect x="1140" y="500" width="12" height="20" rx="6"><animate attributeName="opacity" values="1;.4;1" dur="3s" repeatCount="indefinite"/></rect><rect x="1188" y="560" width="12" height="20" rx="6"/><rect x="1150" y="630" width="12" height="20" rx="6"/></g>
+${trees}
+<path d="M0 640 Q 200 700 400 650 T 800 660 T 1200 650 T 1600 660" stroke="#1b0d2e" stroke-width="3" fill="none"/>
+${bulbs}
+${crowd}
+<rect y="955" width="1600" height="60" fill="#1b0d2e"/>
+${leaf(150, 1010, 1.1, -10, C.teal)}${leaf(1480, 1020, -1.15, -8, C.teal)}${leaf(60, 1030, .7, 20, C.teal2)}
+<g transform="translate(360 300)"><line x1="0" y1="-300" x2="0" y2="-56" stroke="#e9e3f5" stroke-width="3"/><g clip-path="url(#${k}dc)"><rect x="-60" y="-60" width="120" height="120" fill="url(#${k}disco)"/></g><circle r="56" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><circle cx="-18" cy="-20" r="14" fill="#fff" opacity=".7"/><path d="M70 -50l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#fff"><animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/></path></g>
+</svg>`;
+};
+
+/* ---------- data from bergenfest.no ---------- */
+const days = [
+  {d: 'Onsdag', dt: '9. juni', c: C.pur, c2: C.lav, a: [['Alex Warren', 1]]},
+  {d: 'Torsdag', dt: '10. juni', c: C.teal2, c2: C.mint, a: [['Viagra Boys', 1]]},
+  {d: 'Fredag', dt: '11. juni', c: C.pink, c2: C.orange, a: [['Arif', 1], ['Noga Erez'], ['Geordie Kieffer'], ['Bygdetrapen']]},
+  {d: 'Lørdag', dt: '12. juni', c: C.plum, c2: C.pur, a: [['Sondre Lerche', 1], ['Åge og Svarttrosten']]}
+];
+const slug = t => t.toLowerCase().replace(/å/g,'aa').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const artists = [
+  ['Alex Warren', 'Onsdag 9. juni', [C.pur, C.lav]], ['Sondre Lerche', 'Lørdag 12. juni', [C.teal2, C.mint]], ['Åge og Svarttrosten', 'Lørdag 12. juni', [C.pink, C.orange]],
+  ['Viagra Boys', 'Torsdag 10. juni', [C.plum, C.pur]], ['Arif', 'Fredag 11. juni', [C.teal, '#7fd6cf']], ['Delara', 'Kommer', [C.orange, C.pink]],
+  ['Noga Erez', 'Fredag 11. juni', [C.pur2, C.pink]], ['Geordie Kieffer', 'Fredag 11. juni', [C.lav, '#e2d9f2']], ['9 Grader Nord', 'Kommer', [C.teal2, C.plum]]
+];
+const news = [
+  ['Sondre Lerche headliner lørdag!', 'Vi liker å avslutte Bergenfest med en av byens egne. I 2027 er det Sondre Lerche som runder av festivalen lørdag kveld.', 'Sondre Lerche', [C.teal2, C.mint]],
+  ['Sju nye artister klare for Bergenfest 2027', 'Blant de nye navnene er Delara og bergensbaserte 9 Grader Nord.', '7 nye artister', [C.pink, C.orange]],
+  ['Arif vender tilbake – fire nye artister klare!', 'Arif, Bygdetrapen, Noga Erez og Geordie Kieffer spiller på Bergenhus Festning fredag 11. juni.', 'Fredag 11. juni', [C.pur, C.lav]],
+  ['Viagra Boys headliner torsdag', 'Det svenske bandet tar over Bergenhus Festning torsdag kveld.', 'Viagra Boys', [C.plum, C.pur]],
+  ['Åge og Svarttrosten åpner lørdag', 'Lørdagen starter med Åge og Svarttrosten på festningen.', 'Åge og Svarttrosten', [C.teal, '#7fd6cf']],
+  ['Alex Warren først ut', 'Første artist for Bergenfest 2027 spiller onsdag 9. juni.', 'Alex Warren', [C.orange, C.pink]]
+];
+
+/* ---------- render ---------- */
+$('#heroArt').innerHTML = art();
+$('#menu').insertAdjacentHTML('afterbegin', pat('wave', C.plum, C.pur2, {w:16, s:100, anim:false}));
+
+$('#artBand').insertAdjacentHTML('afterbegin', pat('wave', C.pur, C.lav, {w:16, s:120, f:.004, dur:9, rot:10}));
+$('#arts').innerHTML = artists.map(([nm, d, [a, b]], i) => `<a class="ac" href="#program">${pat(['wave', 'dots', 'zig'][i % 3], a, b, {w:[12, 13, 22][i % 3], s:[90, 40, 30][i % 3], rot:i % 3 ? 0 : 18 + i * 9, anim:false, seed:i + 2})}<img class="ph" src="assets/img/artister/${slug(nm)}.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="spot"></span><span class="day ${d === 'Kommer' ? 'tbd' : ''}">${d === 'Kommer' ? 'DAG KOMMER' : d.toUpperCase()}</span><h3>${nm}</h3></a>`).join('');
+
+$('#days').innerHTML = days.map(x => `<div class="dy"><div class="c" style="background:${x.c};color:#fff">${x.d}<em>${x.dt}</em></div><div>${pat('wave', x.c, x.c2, {w:10, s:70, rot:-15, anim:false})}<div class="l" style="position:relative">${x.a.map(([a, h]) => `<span class="${h ? 'hd' : ''}">${a}</span>`).join('')}</div></div></div>`).join('');
+
+const tx = Array(8).fill('NYHETER').map(t => `<span class="it">${t}</span>`).join('');
+$('#mqT').innerHTML = tx + tx;
+const nc = news.map(([h, p, b, [c1, c2]], i) => `<article class="nc"><div class="img">${pat(['wave', 'dots', 'zig'][i % 3], c1, c2, {w:[11, 12, 20][i % 3], s:[80, 40, 30][i % 3], anim:false, seed:i + 5})}<b>${b}</b></div><div class="t"><h3>${h}</h3><p>${p}</p><span class="more">LES MER ›</span></div></article>`).join('');
+$('#mq1').innerHTML = nc + nc;
+
+const igs = [
+  [pat('wave', C.pur, C.lav, {w:12, s:90, rot:25}), `<div><span class="tg">HEADLINER</span><div class="big">Sondre<br>Lerche</div><span class="wt">LØRDAG 12. JUNI</span></div>`],
+  [pat('zig', C.pink, C.orange, {w:24, s:30}), `<div><div class="big">Viagra<br>Boys</div><span class="wt">TORSDAG 10. JUNI</span></div><div class="tape">BERGENFEST 2027 ✦ BERGENFEST 2027 ✦ BERGENFEST 2027 ✦</div>`],
+  [pat('dots', C.teal2, C.mint, {w:12, s:40}), `<div><span class="tg" style="background:#fff;color:${C.plum}">NYHET</span><div class="big">Arif<br>vender<br>tilbake</div></div>`],
+  [pat('wave', C.plum, C.pur, {w:10, s:80, rot:-30}), `<div><div class="big">7 nye<br>artister</div><span class="wt">DELARA · 9 GRADER NORD</span></div>`],
+  [pat('wave', C.orange, C.pink, {w:9, s:70, rot:45}), `<div><span class="tg">FØRST UT</span><div class="big">Alex<br>Warren</div><span class="wt">ONSDAG 9. JUNI</span></div>`]
+];
+$('#ig').innerHTML = igs.map(([bg, inner], i) => `<div class="post" data-sp="${[.6, -.4, .8, -.3, .5][i]}"><div class="head"><span class="av">B</span>bergenfest</div><div class="img">${bg}${inner}</div></div>`).join('');
+
+const plg = `<img src="assets/img/logo.png" alt="" style="width:78%;height:auto">`;
+$('#posters').innerHTML = [
+  [art(true), 'Lørdag 12. juni', 'Sondre<br>Lerche', ['Åge og Svarttrosten']],
+  [pat('wave', C.teal2, C.mint, {w:9, s:70, rot:-35}), 'Torsdag 10. juni', 'Viagra<br>Boys', []],
+  [pat('zig', C.pink, C.orange, {w:26, s:40}), 'Fredag 11. juni', 'Arif', ['Noga Erez', 'Geordie Kieffer', 'Bygdetrapen']]
+].map(([bg, d, h, lu]) => `<div class="poster grain">${bg}<div class="in">${plg}<div><span class="dt">${d.toUpperCase()}</span><h3>${h}</h3><div class="lu">${lu.map(a => `<span>${a.toUpperCase()}</span>`).join('')}</div></div></div></div>`).join('');
+
+$('#track').innerHTML = days.map((x, i) => `<div class="pn grain">${i === 3 ? art(true) : pat(['wave', 'dots', 'zig'][i % 3], x.c, x.c2, {w:[14, 14, 26][i], s:[100, 50, 40][i], rot:i ? 0 : 20})}<span class="num">${9 + i}</span><span class="dt">${x.dt.toUpperCase()} · BERGENHUS FESTNING</span><h3>${x.d}</h3><ul>${x.a.map(([a, h]) => `<li class="${h ? 'hd' : ''}">${a}</li>`).join('')}</ul></div>`).join('');
+
+$('#stack').innerHTML = [
+  [pat('dots', C.pink, C.orange, {w:12, s:40}), 'Gavekort', 'Gi bort Bergenfest'],
+  [`<div class="pat" style="background:#fff;display:grid;place-items:center;padding:10%"><img src="assets/img/bergenfest-ung.png" alt="Bergenfest Ung" style="width:100%;height:auto"></div>`, '', 'Minifestival for de yngste'],
+  [`<img class="pat" src="assets/img/festning-traer.webp" alt="" style="object-fit:cover;filter:brightness(.7)">`, 'Bærekraftig festival', 'Slik tar vi vare på festningen']
+].map(([bg, b, s]) => `<div class="sc">${bg}${b ? `<b>${b}</b>` : ''}<span style="${b ? '' : 'color:#381f53'}">${s}</span></div>`).join('');
+
+const pts = [['wideroe','Widerøe'],['bergenstidende','Bergens Tidende'],['sparebanken-norge','Sparebanken Norge'],['hansa','Hansa'],['rema1000','REMA 1000']].map(([f, a]) => `<span class="it"><span class="pl"><img src="assets/img/partners/${f}.svg" alt="${a}"></span></span>`).join('');
+$('#mqP').innerHTML = pts + pts + pts;
+
+const disco = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="dm" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#cfc6e6"/><rect width="5" height="5" fill="#fff"/><rect x="6" y="6" width="5" height="5" fill="#7fd6cf"/><rect x="6" width="5" height="5" fill="#f7a8c1"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="12 0" dur="1.2s" repeatCount="indefinite"/></pattern><clipPath id="dmc"><circle cx="50" cy="50" r="44"/></clipPath></defs><rect x="0" y="0" width="100" height="100" fill="url(#dm)" clip-path="url(#dmc)"/><circle cx="50" cy="50" r="44" fill="none" stroke="#381f53" stroke-width="5"/><circle cx="36" cy="34" r="9" fill="#fff" opacity=".8"/></svg>`;
+const ci = Array(4).fill(`<span class="item">Bergenfest ${disco}</span>`).join('');
+$('#mq3').innerHTML = ci + ci;
+
+/* countdown to the festival */
+const cd = $('#cd'), start = new Date(2027, 5, 9, 16, 0, 0);
+const tickCd = () => { let s = Math.max(0, Math.floor((start - new Date()) / 1000)); cd.textContent = [s / 86400 | 0, (s % 86400) / 3600 | 0, (s % 3600) / 60 | 0, s % 60].map((v, i) => String(v).padStart(i ? 2 : 3, '0')).join(':'); };
+tickCd(); setInterval(tickCd, 1000);
+
+/* newsletter (concept: nothing is sent) */
+$('#nl').addEventListener('submit', e => { e.preventDefault(); $('#nlmsg').textContent = 'Takk! (Konsept — ingen påmelding er sendt.)'; e.target.reset(); });
+
+/* pause SVG animation off-screen */
+const svgs = $$('svg.pat, svg.art');
+if (R) svgs.forEach(s => s.pauseAnimations && s.pauseAnimations());
+else { const io = new IntersectionObserver(es => es.forEach(e => e.target.pauseAnimations && (e.isIntersecting ? e.target.unpauseAnimations() : e.target.pauseAnimations())), {rootMargin: '200px'}); svgs.forEach(s => io.observe(s)); }
+
+/* menu */
+const mb = $('#mb');
+const setMenu = o => { document.body.classList.toggle('mo', o); $('#mbt').textContent = o ? 'LUKK' : 'MENY'; mb.setAttribute('aria-expanded', o); };
+mb.addEventListener('click', () => setMenu(!document.body.classList.contains('mo')));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* poster tilt */
+$$('.poster').forEach(p => {
+  p.addEventListener('pointermove', e => { const r = p.getBoundingClientRect(); p.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 14 + 'deg'); p.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 14 + 'deg'); });
+  p.addEventListener('pointerleave', () => { p.style.setProperty('--rx', '0deg'); p.style.setProperty('--ry', '0deg'); });
+});
+
+/* text splitting */
+const splitWords = el => {
+  const walk = node => [...node.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement('span'); s.className = 'wd'; s.textContent = w; f.append(s); } }); c.replaceWith(f); }
+    else if (c.nodeType === 1) walk(c);
+  });
+  walk(el); return el.querySelectorAll('.wd');
+};
+const splitChars = el => {
+  const lines = el.innerHTML.split(/<br\s*\/?>/i).map(l => { const t = document.createElement('textarea'); t.innerHTML = l; return t.value; });
+  el.innerHTML = lines.map(l => `<span class="ln">${l.trim().split(/\s+/).map(w => `<span class="wb">${[...w].map(c => `<span class="ch">${c}</span>`).join('')}</span>`).join(' ')}</span>`).join('');
+  return el.querySelectorAll('.ch');
+};
+
+/* marquees, speed follows scroll velocity */
+const rows = $$('.mq').map(el => ({inner: el.firstElementChild, x: 0, dir: +el.dataset.dir || 1, sp: +el.dataset.sp || 40}));
+let lastY = scrollY, vel = 0;
+const step = dt => {
+  const y = scrollY; vel += ((y - lastY) - vel) * .1; lastY = y;
+  const boost = 1 + Math.min(Math.abs(vel), 80) / 5;
+  rows.forEach(r => { const half = r.inner.scrollWidth / 2; if (!half) return; r.x -= r.dir * r.sp * dt / 1000 * boost; if (r.x <= -half) r.x += half; if (r.x > 0) r.x -= half; r.inner.style.transform = `translate3d(${r.x}px,0,0)`; });
+};
+
+const G = window.gsap, ST = window.ScrollTrigger;
+const loader = $('#loader'), pct = $('#pct');
+
+if (R || !G || !ST) {
+  loader.remove();
+  if (!R) { let t0 = performance.now(); const loop = t => { step(Math.min(t - t0, 50)); t0 = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+} else {
+  G.registerPlugin(ST);
+  loader.style.animation = 'none';
+
+  let lenis = null;
+  try { if (window.Lenis) { lenis = new Lenis({lerp: .1}); lenis.on('scroll', ST.update); G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0); } } catch (e) { lenis = null; }
+  G.ticker.add((t, dt) => step(Math.min(dt, 50)));
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); const tgt = h.length > 1 && $(h); if (!tgt) return; e.preventDefault(); setMenu(false); lenis ? lenis.scrollTo(tgt, {duration: 1.6}) : tgt.scrollIntoView({behavior: 'smooth'}); }));
+
+  /* loader → hero */
+  const heroLines = $$('.hero .ln>span');
+  G.set(heroLines, {yPercent: 115});
+  G.set(['.brand', '#mb', '.badge'], {autoAlpha: 0});
+  const ctr = {v: 0};
+  G.timeline()
+    .to(ctr, {v: 100, duration: 1.8, ease: 'power2.inOut', onUpdate: () => pct.textContent = Math.round(ctr.v) + '%'})
+    .to(pct, {yPercent: -120, duration: .5, ease: 'power3.in'}, '+=.15')
+    .to('#loader .lgw', {y: -40, autoAlpha: 0, duration: .4}, '<')
+    .to(loader, {yPercent: -100, duration: 1, ease: 'expo.inOut'}, '-=.1')
+    .from('#heroArt .art', {scale: 1.35, duration: 1.8, ease: 'expo.out'}, '<.25')
+    .to(heroLines, {yPercent: 0, duration: 1.1, stagger: .12, ease: 'expo.out'}, '<.35')
+    .to(['.brand', '#mb', '.badge'], {autoAlpha: 1, duration: .6}, '<.4')
+    .add(() => loader.remove());
+
+  G.to('#heroArt', {yPercent: 25, scale: 1.08, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
+  G.to('.hero h1', {y: -120, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
+  G.to('.hero .hl', {y: -60, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
+
+  G.fromTo('#tcard', {rotate: -14, y: 120, scale: .85}, {rotate: 9, y: -160, scale: 1, ease: 'none', scrollTrigger: {trigger: '.intro', start: 'top bottom', end: 'bottom top', scrub: true}});
+
+  $$('.words').forEach(el => G.fromTo(splitWords(el), {opacity: .12}, {opacity: 1, stagger: .1, ease: 'none', scrollTrigger: {trigger: el, start: 'top 85%', end: 'bottom 50%', scrub: true}}));
+  $$('.split').forEach(h => G.from(splitChars(h), {yPercent: 115, duration: .9, stagger: .022, ease: 'power4.out', scrollTrigger: {trigger: h, start: 'top 90%'}}));
+  $$('.rv').forEach(el => G.from(el, {y: 60, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 92%'}}));
+
+  G.fromTo('#artBand', {clipPath: 'inset(0 0 100% 0)'}, {clipPath: 'inset(0 0 0% 0)', duration: 1.2, ease: 'expo.inOut', scrollTrigger: {trigger: '#artBand', start: 'top 85%'}});
+  G.from('#arts .ac', {scale: .4, rotate: i => (i % 2 ? 10 : -10), autoAlpha: 0, duration: .9, stagger: .07, ease: 'back.out(1.6)', scrollTrigger: {trigger: '#arts', start: 'top 75%'}});
+
+  G.from('.dy>div', {scaleX: 0, transformOrigin: 'left', duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: {trigger: '#days', start: 'top 80%'}});
+  G.from('.dy .l span', {y: 20, autoAlpha: 0, duration: .5, stagger: .04, delay: .4, ease: 'power3.out', scrollTrigger: {trigger: '#days', start: 'top 80%'}});
+
+  G.to('#night', {clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: {trigger: '#night', start: 'top bottom', end: 'top top', scrub: true}});
+  G.to('#night .art', {scale: 1, ease: 'none', scrollTrigger: {trigger: '#night', start: 'top bottom', end: 'bottom top', scrub: true}});
+  G.from('#night .over span', {scale: .6, rotate: -6, autoAlpha: 0, ease: 'none', scrollTrigger: {trigger: '#night', start: 'top 60%', end: 'top 10%', scrub: true}});
+
+  G.from('#ig .post', {y: 160, rotate: i => (i % 2 ? 8 : -8), autoAlpha: 0, duration: 1.1, stagger: .09, ease: 'expo.out', scrollTrigger: {trigger: '#ig', start: 'top 85%'}});
+  $$('#ig .post').forEach(p => G.to(p, {y: () => -p.dataset.sp * 120, ease: 'none', scrollTrigger: {trigger: '#ig', start: 'top bottom', end: 'bottom top', scrub: true}}));
+
+  G.from('.poster', {y: 200, rotateX: 25, autoAlpha: 0, duration: 1.2, stagger: .12, ease: 'expo.out', scrollTrigger: {trigger: '#posters', start: 'top 85%'}});
+
+  /* pinned horizontal day scroller */
+  const track = $('#track');
+  G.to(track, {x: () => -(track.scrollWidth - track.parentElement.clientWidth), ease: 'none', scrollTrigger: {trigger: '#hz', start: 'top top', end: () => '+=' + (track.scrollWidth - track.parentElement.clientWidth), pin: true, scrub: 1, invalidateOnRefresh: true}});
+
+  $$('.sc').forEach((p, i) => G.fromTo(p, {y: [140, 260, 180][i]}, {y: [-40, -120, -80][i], ease: 'none', scrollTrigger: {trigger: '#stack', start: 'top bottom', end: 'bottom top', scrub: true}}));
+
+  G.from('.illu', {y: 120, scale: .85, autoAlpha: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: {trigger: '#nyhetsbrev', start: 'top 70%'}});
+  G.from('.hlogo', {rotate: -4, duration: 1.4, ease: 'elastic.out(1,.5)', delay: 3.2});
+  ST.create({trigger: '#nyhetsbrev', start: 'top 60%', onToggle: st => $('.badge').classList.toggle('off', st.isActive)});
+  addEventListener('load', () => ST.refresh());
+  document.fonts && document.fonts.ready.then(() => ST.refresh());
+}
+}
+</script>
+</body>
+</html>
