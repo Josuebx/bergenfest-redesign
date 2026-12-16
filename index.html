@@ -78,32 +78,31 @@ body.mo .menu a span{transform:none;transition-delay:calc(.25s + var(--d,0s))}
 <main id="top">
 
 <style>
-.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:12vh 16px 6vh}
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:84px 16px 4vh}
 .hero .artw{position:absolute;inset:0;z-index:-3;will-change:transform}
 .art{position:absolute;inset:0;width:100%;height:100%}img.art{object-fit:cover;display:block}
 .grain::after{content:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero-artist{position:absolute;left:50%;bottom:0;translate:-50% 0;height:min(74svh,760px);width:auto;max-width:none;z-index:-1;will-change:transform}
-@media(max-width:700px){.hero-artist{height:min(64svh,600px);translate:-38% 0}}
-@media(max-width:700px) and (max-height:700px){.hero-artist{height:56svh}}
+.hfig{flex:1 1 auto;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-end;margin-top:1.5vh;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%);will-change:transform}
+.hero-artist{flex:none;height:100%;width:auto;max-width:none;display:block}
 .hero .fade{position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(34,17,58,.75) 75%,#22113a);z-index:-2}
-.hero h1{font-size:clamp(42px,12vw,190px)}
-.hlogo{width:clamp(280px,64vw,1000px);height:auto}
+.hero h1{flex:none;font-size:clamp(42px,12vw,190px);line-height:0}
+.hlogo{width:clamp(250px,42vw,640px);height:auto}
 .hero h1 .logo .d{font-size:.28em}
-.hl{display:flex;flex-direction:column;align-items:center}
+.hl{flex:none;display:flex;flex-direction:column;align-items:center;margin-top:-7vh;position:relative}
 .hl .tag{display:flex;flex-direction:column;align-items:flex-start;transform:rotate(-3deg)}
 .hl .tag b{font:900 clamp(16px,2vw,28px)/1 var(--F);background:var(--teal);color:#fff;padding:.25em .5em .2em}
 .hl .tag span{font:900 clamp(24px,3.4vw,52px)/1 var(--F);background:#fff;color:var(--plum);padding:.12em .35em .1em;box-shadow:.12em .12em 0 var(--teal)}
-.hl .name{font:clamp(36px,10.4vw,170px)/.9 var(--B);color:#fff;-webkit-text-stroke:.09em var(--plum);paint-order:stroke fill;text-shadow:0 .08em 0 var(--plum);margin-top:.12em;text-transform:uppercase;white-space:nowrap}
+.hl .name{font:clamp(36px,7.6vw,128px)/.9 var(--B);color:#fff;-webkit-text-stroke:.09em var(--plum);paint-order:stroke fill;text-shadow:0 .08em 0 var(--plum);margin-top:.12em;text-transform:uppercase;white-space:nowrap}
 .hl .name sup{font-size:.32em;vertical-align:top}
 .concept{font-size:13px;color:#e4dcf2}
 .hero .concept{position:absolute;left:16px;bottom:14px}
-@media(max-width:700px){.hero{padding-bottom:104px;padding-top:88px}.hl .name{font-size:clamp(34px,10vw,60px)}.hl .tag b{font-size:14px}.hl .tag span{font-size:22px}}
+@media(max-width:700px){.hero{padding-bottom:108px;padding-top:80px}.hlogo{width:min(80vw,340px)}.hfig{margin-top:2vh}.hl{margin-top:-3vh}.hl .name{font-size:clamp(34px,10vw,60px)}.hl .tag b{font-size:14px}.hl .tag span{font-size:22px}}
 </style>
 <section class="hero" aria-label="Bergenfest 9–12 juni 2027, Bergenhus Festning">
   <div class="artw grain" id="heroArt"></div>
-  <img class="hero-artist" src="assets/img/artister/sondre-lerche-hero.webp" alt="Sondre Lerche" onerror="this.remove()">
   <div class="fade"></div>
   <h1><span class="ln"><span><img class="hlogo" src="assets/img/logo.png" alt="Bergenfest 9–12 juni 2027" width="1200" height="324"></span></span></h1>
+  <div class="hfig"><img class="hero-artist" src="assets/img/artister/sondre-lerche-hero.webp" alt="Sondre Lerche" width="1631" height="1095" decoding="async" fetchpriority="high" onerror="this.remove()"></div>
   <div class="hl"><div class="ln"><span class="tag"><b>HEADLINER</b><span>LØRDAG 12. JUNI</span></span></div><div class="ln"><span class="name">Sondre Lerche<sup>(NO)</sup></span></div></div>
   <p class="concept">Konsept — redesign av bergenfest.no</p>
 </section>
@@ -136,7 +135,7 @@ body.mo .menu a span{transform:none;transition-delay:calc(.25s + var(--d,0s))}
 .ac:hover .pat{transform:scale(1.1)}
 .ac::after{content:"";position:absolute;inset:4%;border:3px solid var(--pink);opacity:0;transform:scale(1.04);transition:.4s;pointer-events:none}
 .ac:hover::after{opacity:1;transform:none}
-.phw{position:absolute;inset:0;overflow:hidden}.phw img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.phw::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(34,17,58,.05) 35%,rgba(34,17,58,.8))}
+.phw{position:absolute;inset:0;overflow:hidden}.phw img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.phw::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(34,17,58,.5),transparent 24%,transparent 58%,rgba(34,17,58,.85))}
 .poster:hover .phw img,.nc:hover .phw img,.pn:hover .phw img{transform:scale(1.06)}
 .ac .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.ac:hover .ph{transform:scale(1.08)}.ac .ph+.spot{background:linear-gradient(transparent 45%,rgba(34,17,58,.75));mix-blend-mode:normal;inset:0;width:auto;transform:none;border-radius:0;left:0;top:0;aspect-ratio:auto}.ac .spot{position:absolute;left:50%;top:38%;width:55%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);mix-blend-mode:soft-light}
 .ac h3{position:relative;font-size:clamp(17px,2.4vw,36px);overflow-wrap:break-word;text-shadow:0 3px 14px rgba(0,0,0,.45)}
@@ -191,8 +190,8 @@ body.mo .menu a span{transform:none;transition-delay:calc(.25s + var(--d,0s))}
 .tx .it{font:900 clamp(30px,4vw,60px)/1 var(--F);letter-spacing:.02em;padding-right:.4em;white-space:nowrap}
 .tx .it:nth-child(even){-webkit-text-stroke:2px #17191f;color:transparent}
 .nc{width:clamp(270px,30vw,420px);flex:none;background:#fff;display:flex;flex-direction:column;box-shadow:0 14px 30px rgba(23,25,31,.12)}
-.nc .img{position:relative;aspect-ratio:3/2;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;padding:8%}
-.nc .img b{position:relative;font:clamp(22px,2.4vw,34px)/.95 var(--B);-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill;text-transform:uppercase}
+.nc .img{position:relative;aspect-ratio:3/2;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;color:#fff;padding:5% 6%}
+.nc .img b{position:relative;font:clamp(18px,1.9vw,28px)/.95 var(--B);-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill;text-transform:uppercase}
 .nc .t{padding:14px 16px 18px}
 .nc h3{font:800 clamp(17px,1.5vw,21px)/1.2 var(--F);text-transform:none;letter-spacing:0}
 .nc p{margin:6px 0 10px;font-size:14px;color:#41444d;line-height:1.4}
@@ -209,11 +208,12 @@ body.mo .menu a span{transform:none;transition-delay:calc(.25s + var(--d,0s))}
 .post:nth-child(even){margin-top:-30px}
 .post .head{display:flex;align-items:center;gap:6px;padding:7px 9px;font:700 11px var(--F)}
 .post .av{width:22px;height:22px;border-radius:50%;background:var(--plum);flex:none;display:grid;place-items:center;color:#fff;font:900 11px var(--F)}
-.post .img{position:relative;aspect-ratio:4/5;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center;padding:8%}
-.post .big{position:relative;font:clamp(24px,2.8vw,44px)/.88 var(--B);-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill;text-transform:uppercase}
-.post .tg{position:relative;display:inline-block;font:900 clamp(10px,1vw,13px)/1 var(--F);background:var(--teal);color:#fff;padding:.35em .55em;margin-bottom:8px}
-.post .wt{position:relative;display:inline-block;font:900 clamp(10px,1vw,13px)/1 var(--F);background:#fff;color:var(--plum);padding:.35em .55em;margin-top:8px}
-.tape{position:absolute;left:-15%;right:-15%;top:12%;background:var(--grad);color:var(--plum);font:900 clamp(10px,1vw,13px)/1 var(--F);padding:6px 0;transform:rotate(-10deg);white-space:nowrap;overflow:hidden}
+.post .img{position:relative;aspect-ratio:4/5;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:7% 7% 8%}
+.post .img .t,.post .img .b{position:relative;display:flex;flex-direction:column;align-items:center;min-height:1em}
+.post .big{position:relative;font:clamp(16px,1.8vw,28px)/.9 var(--B);-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill;text-transform:uppercase}
+.post .tg{position:relative;display:inline-block;font:900 clamp(10px,1vw,13px)/1 var(--F);background:var(--teal);color:#fff;padding:.35em .55em}
+.post .wt{white-space:nowrap;position:relative;display:inline-block;font:900 clamp(10px,1vw,13px)/1 var(--F);background:#fff;color:var(--plum);padding:.35em .55em;margin-top:8px}
+.tape{position:absolute;left:-15%;right:-15%;top:6%;z-index:1;background:var(--grad);color:var(--plum);font:900 clamp(10px,1vw,13px)/1 var(--F);padding:6px 0;transform:rotate(-10deg);white-space:nowrap;overflow:hidden}
 </style>
 <section class="sec wrap">
   <h2 class="split">@bergenfest</h2>
@@ -227,7 +227,7 @@ body.mo .menu a span{transform:none;transition-delay:calc(.25s + var(--d,0s))}
 .poster{position:relative;aspect-ratio:2/3;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 70px rgba(0,0,0,.45)}
 .poster .in{position:absolute;inset:0;padding:8%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:#fff}
 .poster .logo{font-size:clamp(20px,2.4vw,36px)}
-.poster h3{font:clamp(34px,4.6vw,76px)/.88 var(--B);-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill}
+.poster h3{font:clamp(28px,3.6vw,58px)/.88 var(--B);-webkit-text-stroke:.08em var(--plum);paint-order:stroke fill}
 .poster .dt{font:900 clamp(12px,1.3vw,18px)/1 var(--F);background:var(--teal);padding:.35em .6em;margin-bottom:8px;display:inline-block}
 .poster .lu{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font:900 clamp(10px,1vw,14px)/1 var(--F);margin-top:10px}
 .poster .lu span{background:#fff;color:var(--plum);padding:.35em .55em}
@@ -447,14 +447,14 @@ const nc = news.map(([h, p, b, [c1, c2], who], i) => `<article class="nc"><div c
 $('#mq1').innerHTML = nc + nc;
 
 const igs = [
-  [pat('wave', C.pur, C.lav, {w:12, s:90, rot:25}), `<div><span class="tg">HEADLINER</span><div class="big">Sondre<br>Lerche</div><span class="wt">LØRDAG 12. JUNI</span></div>`],
-  [pat('zig', C.pink, C.orange, {w:24, s:30}), `<div><div class="big">Viagra<br>Boys</div><span class="wt">TORSDAG 10. JUNI</span></div><div class="tape">BERGENFEST 2027 ✦ BERGENFEST 2027 ✦ BERGENFEST 2027 ✦</div>`],
-  [pat('dots', C.teal2, C.mint, {w:12, s:40}), `<div><span class="tg" style="background:#fff;color:${C.plum}">NYHET</span><div class="big">Arif<br>vender<br>tilbake</div></div>`],
-  [pat('wave', C.plum, C.pur, {w:10, s:80, rot:-30}), `<div><div class="big">7 nye<br>artister</div><span class="wt">DELARA · 9 GRADER NORD</span></div>`],
-  [pat('wave', C.orange, C.pink, {w:9, s:70, rot:45}), `<div><span class="tg">FØRST UT</span><div class="big">Alex<br>Warren</div><span class="wt">ONSDAG 9. JUNI</span></div>`]
+  [pat('wave', C.pur, C.lav, {w:12, s:90, rot:25}), `<span class="tg">HEADLINER</span>`, `<div class="big">Sondre Lerche</div><span class="wt">LØRDAG 12. JUNI</span>`],
+  [pat('zig', C.pink, C.orange, {w:24, s:30}), `<div class="tape">BERGENFEST 2027 ✦ BERGENFEST 2027 ✦ BERGENFEST 2027 ✦</div>`, `<div class="big">Viagra Boys</div><span class="wt">TORSDAG 10. JUNI</span>`],
+  [pat('dots', C.teal2, C.mint, {w:12, s:40}), `<span class="tg" style="background:#fff;color:${C.plum}">NYHET</span>`, `<div class="big">Arif vender<br>tilbake</div>`],
+  [pat('wave', C.plum, C.pur, {w:10, s:80, rot:-30}), `<span class="tg">7 NYE ARTISTER</span>`, `<div class="big">Delara</div><span class="wt">9 GRADER NORD + FLERE</span>`],
+  [pat('wave', C.orange, C.pink, {w:9, s:70, rot:45}), `<span class="tg">FØRST UT</span>`, `<div class="big">Alex Warren</div><span class="wt">ONSDAG 9. JUNI</span>`]
 ];
 const igWho = ['Sondre Lerche', 'Viagra Boys', 'Arif', 'Delara', 'Alex Warren'];
-$('#ig').innerHTML = igs.map(([bg, inner], i) => `<div class="post" data-sp="${[.6, -.4, .8, -.3, .5][i]}"><div class="head"><span class="av">B</span>bergenfest</div><div class="img">${bg}${phw(igWho[i])}${inner}</div></div>`).join('');
+$('#ig').innerHTML = igs.map(([bg, top, bot], i) => `<div class="post" data-sp="${[.6, -.4, .8, -.3, .5][i]}"><div class="head"><span class="av">B</span>bergenfest</div><div class="img">${bg}${phw(igWho[i])}<div class="t">${top}</div><div class="b">${bot}</div></div></div>`).join('');
 
 const plg = `<img src="assets/img/logo.png" alt="" style="width:78%;height:auto">`;
 $('#posters').innerHTML = [
@@ -558,15 +558,13 @@ if (R || !G || !ST) {
     .to('#loader .lgw', {y: -40, autoAlpha: 0, duration: .4}, '<')
     .to(loader, {yPercent: -100, duration: 1, ease: 'expo.inOut'}, '-=.1')
     .from('#heroArt .art', {scale: 1.35, duration: 1.8, ease: 'expo.out'}, '<.25')
-    .from('.hero-artist', {yPercent: 30, autoAlpha: 0, duration: 1.4, ease: 'expo.out'}, '<.3')
+    .from('.hfig', {yPercent: 18, autoAlpha: 0, duration: 1.4, ease: 'expo.out'}, '<.3')
     .to(heroLines, {yPercent: 0, duration: 1.1, stagger: .12, ease: 'expo.out'}, '<.35')
     .to(['.brand', '#mb', '.badge'], {autoAlpha: 1, duration: .6}, '<.4')
     .add(() => loader.remove());
 
   G.to('#heroArt', {yPercent: 25, scale: 1.08, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
-  G.to('.hero h1', {y: -120, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
-  G.to('.hero-artist', {yPercent: 12, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
-  G.to('.hero .hl', {y: -60, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
+  G.to('.hero h1', {y: -80, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
 
   G.fromTo('#tcard', {rotate: -14, y: 120, scale: .85}, {rotate: 9, y: -160, scale: 1, ease: 'none', scrollTrigger: {trigger: '.intro', start: 'top bottom', end: 'bottom top', scrub: true}});
 
