@@ -82,6 +82,7 @@ body.mo .menu a span{transform:none;transition-delay:calc(.25s + var(--d,0s))}
 .hero .artw{position:absolute;inset:0;z-index:-1}
 .art{position:absolute;inset:0;width:100%;height:100%}img.art{object-fit:cover;display:block}
 .grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-artist{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(78svh,820px);width:auto;max-width:none;z-index:-1;filter:drop-shadow(0 0 0 #fff) drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 -6px 0 #fff)}
 .hero .fade{position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(34,17,58,.8) 70%,#22113a);z-index:-1}
 .hero h1{font-size:clamp(42px,12vw,190px)}
 .hlogo{width:clamp(280px,64vw,1000px);height:auto;filter:drop-shadow(0 14px 30px rgba(34,17,58,.35))}
@@ -98,6 +99,7 @@ body.mo .menu a span{transform:none;transition-delay:calc(.25s + var(--d,0s))}
 </style>
 <section class="hero" aria-label="Bergenfest 9–12 juni 2027, Bergenhus Festning">
   <div class="artw grain" id="heroArt"></div>
+  <img class="hero-artist" src="assets/img/artister/sondre-lerche-hero.png" alt="Sondre Lerche" onerror="this.remove()">
   <div class="fade"></div>
   <h1><span class="ln"><span><img class="hlogo" src="assets/img/logo.png" alt="Bergenfest 9–12 juni 2027" width="1200" height="324"></span></span></h1>
   <div class="hl"><div class="ln"><span class="tag"><b>HEADLINER</b><span>LØRDAG 12. JUNI</span></span></div><div class="ln"><span class="name">Sondre Lerche<sup>(NO)</sup></span></div></div>
@@ -132,6 +134,8 @@ body.mo .menu a span{transform:none;transition-delay:calc(.25s + var(--d,0s))}
 .ac:hover .pat{transform:scale(1.1)}
 .ac::after{content:"";position:absolute;inset:4%;border:3px solid var(--pink);opacity:0;transform:scale(1.04);transition:.4s;pointer-events:none}
 .ac:hover::after{opacity:1;transform:none}
+.phw{position:absolute;inset:0;overflow:hidden}.phw img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.phw::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(34,17,58,.05) 35%,rgba(34,17,58,.8))}
+.poster:hover .phw img,.nc:hover .phw img,.pn:hover .phw img{transform:scale(1.06)}
 .ac .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.ac:hover .ph{transform:scale(1.08)}.ac .ph+.spot{background:linear-gradient(transparent 45%,rgba(34,17,58,.75));mix-blend-mode:normal;inset:0;width:auto;transform:none;border-radius:0;left:0;top:0;aspect-ratio:auto}.ac .spot{position:absolute;left:50%;top:38%;width:55%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);mix-blend-mode:soft-light}
 .ac h3{position:relative;font-size:clamp(20px,2.6vw,40px);text-shadow:0 3px 14px rgba(0,0,0,.45)}
 .ac .day{position:relative;font:800 clamp(10px,1vw,13px)/1 var(--F);background:var(--teal);color:#fff;padding:.4em .6em;margin-bottom:.6em;letter-spacing:.05em}
@@ -397,18 +401,19 @@ const days = [
   {d: 'Lørdag', dt: '12. juni', c: C.plum, c2: C.pur, a: [['Sondre Lerche', 1], ['Åge og Svarttrosten']]}
 ];
 const slug = t => t.toLowerCase().replace(/å/g,'aa').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const phw = (nm, ext = 'jpg') => `<span class="phw"><img src="assets/img/artister/${slug(nm)}.${ext}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`;
 const artists = [
   ['Alex Warren', 'Onsdag 9. juni', [C.pur, C.lav]], ['Sondre Lerche', 'Lørdag 12. juni', [C.teal2, C.mint]], ['Åge og Svarttrosten', 'Lørdag 12. juni', [C.pink, C.orange]],
   ['Viagra Boys', 'Torsdag 10. juni', [C.plum, C.pur]], ['Arif', 'Fredag 11. juni', [C.teal, '#7fd6cf']], ['Delara', 'Kommer', [C.orange, C.pink]],
   ['Noga Erez', 'Fredag 11. juni', [C.pur2, C.pink]], ['Geordie Kieffer', 'Fredag 11. juni', [C.lav, '#e2d9f2']], ['9 Grader Nord', 'Kommer', [C.teal2, C.plum]]
 ];
 const news = [
-  ['Sondre Lerche headliner lørdag!', 'Vi liker å avslutte Bergenfest med en av byens egne. I 2027 er det Sondre Lerche som runder av festivalen lørdag kveld.', 'Sondre Lerche', [C.teal2, C.mint]],
-  ['Sju nye artister klare for Bergenfest 2027', 'Blant de nye navnene er Delara og bergensbaserte 9 Grader Nord.', '7 nye artister', [C.pink, C.orange]],
-  ['Arif vender tilbake – fire nye artister klare!', 'Arif, Bygdetrapen, Noga Erez og Geordie Kieffer spiller på Bergenhus Festning fredag 11. juni.', 'Fredag 11. juni', [C.pur, C.lav]],
-  ['Viagra Boys headliner torsdag', 'Det svenske bandet tar over Bergenhus Festning torsdag kveld.', 'Viagra Boys', [C.plum, C.pur]],
-  ['Åge og Svarttrosten åpner lørdag', 'Lørdagen starter med Åge og Svarttrosten på festningen.', 'Åge og Svarttrosten', [C.teal, '#7fd6cf']],
-  ['Alex Warren først ut', 'Første artist for Bergenfest 2027 spiller onsdag 9. juni.', 'Alex Warren', [C.orange, C.pink]]
+  ['Sondre Lerche headliner lørdag!', 'Vi liker å avslutte Bergenfest med en av byens egne. I 2027 er det Sondre Lerche som runder av festivalen lørdag kveld.', 'Sondre Lerche', [C.teal2, C.mint], 'Sondre Lerche'],
+  ['Sju nye artister klare for Bergenfest 2027', 'Blant de nye navnene er Delara og bergensbaserte 9 Grader Nord.', '7 nye artister', [C.pink, C.orange], 'Delara'],
+  ['Arif vender tilbake – fire nye artister klare!', 'Arif, Bygdetrapen, Noga Erez og Geordie Kieffer spiller på Bergenhus Festning fredag 11. juni.', 'Fredag 11. juni', [C.pur, C.lav], 'Arif'],
+  ['Viagra Boys headliner torsdag', 'Det svenske bandet tar over Bergenhus Festning torsdag kveld.', 'Viagra Boys', [C.plum, C.pur], 'Viagra Boys'],
+  ['Åge og Svarttrosten åpner lørdag', 'Lørdagen starter med Åge og Svarttrosten på festningen.', 'Åge og Svarttrosten', [C.teal, '#7fd6cf'], 'Åge og Svarttrosten'],
+  ['Alex Warren først ut', 'Første artist for Bergenfest 2027 spiller onsdag 9. juni.', 'Alex Warren', [C.orange, C.pink], 'Alex Warren']
 ];
 
 /* ---------- render ---------- */
@@ -422,7 +427,7 @@ $('#days').innerHTML = days.map(x => `<div class="dy"><div class="c" style="back
 
 const tx = Array(8).fill('NYHETER').map(t => `<span class="it">${t}</span>`).join('');
 $('#mqT').innerHTML = tx + tx;
-const nc = news.map(([h, p, b, [c1, c2]], i) => `<article class="nc"><div class="img">${pat(['wave', 'dots', 'zig'][i % 3], c1, c2, {w:[11, 12, 20][i % 3], s:[80, 40, 30][i % 3], anim:false, seed:i + 5})}<b>${b}</b></div><div class="t"><h3>${h}</h3><p>${p}</p><span class="more">LES MER ›</span></div></article>`).join('');
+const nc = news.map(([h, p, b, [c1, c2], who], i) => `<article class="nc"><div class="img">${pat(['wave', 'dots', 'zig'][i % 3], c1, c2, {w:[11, 12, 20][i % 3], s:[80, 40, 30][i % 3], anim:false, seed:i + 5})}${phw(who)}<b>${b}</b></div><div class="t"><h3>${h}</h3><p>${p}</p><span class="more">LES MER ›</span></div></article>`).join('');
 $('#mq1').innerHTML = nc + nc;
 
 const igs = [
@@ -432,16 +437,17 @@ const igs = [
   [pat('wave', C.plum, C.pur, {w:10, s:80, rot:-30}), `<div><div class="big">7 nye<br>artister</div><span class="wt">DELARA · 9 GRADER NORD</span></div>`],
   [pat('wave', C.orange, C.pink, {w:9, s:70, rot:45}), `<div><span class="tg">FØRST UT</span><div class="big">Alex<br>Warren</div><span class="wt">ONSDAG 9. JUNI</span></div>`]
 ];
-$('#ig').innerHTML = igs.map(([bg, inner], i) => `<div class="post" data-sp="${[.6, -.4, .8, -.3, .5][i]}"><div class="head"><span class="av">B</span>bergenfest</div><div class="img">${bg}${inner}</div></div>`).join('');
+const igWho = ['Sondre Lerche', 'Viagra Boys', 'Arif', 'Delara', 'Alex Warren'];
+$('#ig').innerHTML = igs.map(([bg, inner], i) => `<div class="post" data-sp="${[.6, -.4, .8, -.3, .5][i]}"><div class="head"><span class="av">B</span>bergenfest</div><div class="img">${bg}${phw(igWho[i])}${inner}</div></div>`).join('');
 
 const plg = `<img src="assets/img/logo.png" alt="" style="width:78%;height:auto">`;
 $('#posters').innerHTML = [
-  [art(true), 'Lørdag 12. juni', 'Sondre<br>Lerche', ['Åge og Svarttrosten']],
-  [pat('wave', C.teal2, C.mint, {w:9, s:70, rot:-35}), 'Torsdag 10. juni', 'Viagra<br>Boys', []],
-  [pat('zig', C.pink, C.orange, {w:26, s:40}), 'Fredag 11. juni', 'Arif', ['Noga Erez', 'Geordie Kieffer', 'Bygdetrapen']]
-].map(([bg, d, h, lu]) => `<div class="poster grain">${bg}<div class="in">${plg}<div><span class="dt">${d.toUpperCase()}</span><h3>${h}</h3><div class="lu">${lu.map(a => `<span>${a.toUpperCase()}</span>`).join('')}</div></div></div></div>`).join('');
+  [art(true), 'Lørdag 12. juni', 'Sondre<br>Lerche', ['Åge og Svarttrosten'], 'Sondre Lerche'],
+  [pat('wave', C.teal2, C.mint, {w:9, s:70, rot:-35}), 'Torsdag 10. juni', 'Viagra<br>Boys', [], 'Viagra Boys'],
+  [pat('zig', C.pink, C.orange, {w:26, s:40}), 'Fredag 11. juni', 'Arif', ['Noga Erez', 'Geordie Kieffer', 'Bygdetrapen'], 'Arif']
+].map(([bg, d, h, lu, who]) => `<div class="poster grain">${bg}${phw(who)}<div class="in">${plg}<div><span class="dt">${d.toUpperCase()}</span><h3>${h}</h3><div class="lu">${lu.map(a => `<span>${a.toUpperCase()}</span>`).join('')}</div></div></div></div>`).join('');
 
-$('#track').innerHTML = days.map((x, i) => `<div class="pn grain">${i === 3 ? art(true) : pat(['wave', 'dots', 'zig'][i % 3], x.c, x.c2, {w:[14, 14, 26][i], s:[100, 50, 40][i], rot:i ? 0 : 20})}<span class="num">${9 + i}</span><span class="dt">${x.dt.toUpperCase()} · BERGENHUS FESTNING</span><h3>${x.d}</h3><ul>${x.a.map(([a, h]) => `<li class="${h ? 'hd' : ''}">${a}</li>`).join('')}</ul></div>`).join('');
+$('#track').innerHTML = days.map((x, i) => `<div class="pn grain">${i === 3 ? art(true) : pat(['wave', 'dots', 'zig'][i % 3], x.c, x.c2, {w:[14, 14, 26][i], s:[100, 50, 40][i], rot:i ? 0 : 20})}${phw(x.a[0][0])}<span class="num">${9 + i}</span><span class="dt">${x.dt.toUpperCase()} · BERGENHUS FESTNING</span><h3>${x.d}</h3><ul>${x.a.map(([a, h]) => `<li class="${h ? 'hd' : ''}">${a}</li>`).join('')}</ul></div>`).join('');
 
 $('#stack').innerHTML = [
   [pat('dots', C.pink, C.orange, {w:12, s:40}), 'Gavekort', 'Gi bort Bergenfest'],
@@ -530,12 +536,14 @@ if (R || !G || !ST) {
     .to('#loader .lgw', {y: -40, autoAlpha: 0, duration: .4}, '<')
     .to(loader, {yPercent: -100, duration: 1, ease: 'expo.inOut'}, '-=.1')
     .from('#heroArt .art', {scale: 1.35, duration: 1.8, ease: 'expo.out'}, '<.25')
+    .from('.hero-artist', {yPercent: 30, autoAlpha: 0, duration: 1.4, ease: 'expo.out'}, '<.3')
     .to(heroLines, {yPercent: 0, duration: 1.1, stagger: .12, ease: 'expo.out'}, '<.35')
     .to(['.brand', '#mb', '.badge'], {autoAlpha: 1, duration: .6}, '<.4')
     .add(() => loader.remove());
 
   G.to('#heroArt', {yPercent: 25, scale: 1.08, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
   G.to('.hero h1', {y: -120, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
+  G.to('.hero-artist', {yPercent: 12, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
   G.to('.hero .hl', {y: -60, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
 
   G.fromTo('#tcard', {rotate: -14, y: 120, scale: .85}, {rotate: 9, y: -160, scale: 1, ease: 'none', scrollTrigger: {trigger: '.intro', start: 'top bottom', end: 'bottom top', scrub: true}});
