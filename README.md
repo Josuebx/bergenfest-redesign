@@ -21,10 +21,16 @@ Kortene viser bildet automatisk hvis filen finnes, ellers brukes mønsteret:
 | Noga Erez | `noga-erez.jpg` |
 | Geordie Kieffer | `geordie-kieffer.jpg` |
 | 9 Grader Nord | `9-grader-nord.jpg` |
+| Bygdetrapen | `bygdetrapen.jpg` |
+| Tinariwen | `tinariwen.jpg` |
+| Annika | `annika.jpg` |
+| Evening Elephants | `evening-elephants.jpg` |
+| The Southern River Band | `the-southern-river-band.jpg` |
+| Dead Elvis & His One Man Grave | `dead-elvis-his-one-man-grave.jpg` |
 
 Kvadratiske bilder, ca. 900×900 px. Samme bilde brukes automatisk i artistkort, nyheter, Instagram-innlegg, plakater og dagspanel.
 
-Hero: `sondre-lerche-hero.png` — utklipt headliner med gjennomsiktig bakgrunn (som på dagens forside), ca. 1200 px høy.
+Hero: `sondre-lerche-hero.png` — utklipt headliner med hvit kant (bakgrunn fjernet i FLORA).
 
 ## Lokalt
 `npx serve .` og åpne http://localhost:3000
